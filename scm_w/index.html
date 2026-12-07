@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCM 고교학점제 세특·SW·데이터 과학 탐구 주제 진단기 | 컴퓨터공학박사 KIM</title>
+  <style>
+    /* =====================================================================
+       1. 디자인 토큰 및 기본 레이아웃 설정 (외부 CDN 없는 순수 CSS 시스템)
+       ===================================================================== */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-accent-soft: #eef4ff;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-light: #dbeafe;
+      --secondary: #0f766e;
+      --secondary-light: #ccfbf1;
+      --amber: #b45309;
+      --amber-light: #fef3c7;
+      --purple: #6d28d9;
+      --purple-light: #ede9fe;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =====================================================================
+       2. 상단 브랜드 헤더 (SCM | 컴퓨터공학박사 KIM)
+       ===================================================================== */
+    .top-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      width: fit-content;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    .header-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .header-desc {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-preset {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-preset:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       3. 메인 2단 그리드 레이아웃 (좌측 입력 패널 / 우측 진단 대시보드)
+       ===================================================================== */
+    .main-container {
+      max-width: 1280px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 410px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 24px;
+    }
+
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       4. 입력 폼 컨트롤 스타일 (계열 버튼, 과목 칩, 키워드 입력)
+       ===================================================================== */
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .form-label span {
+      font-weight: 500;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-left: 4px;
+    }
+
+    /* 희망 진로 계열 2x2 카드 그리드 */
+    .track-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .track-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .track-btn:hover {
+      border-color: #93c5fd;
+      background: #f0f7ff;
+    }
+
+    .track-btn.active {
+      border-color: var(--primary);
+      background: var(--bg-accent-soft);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .track-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .track-btn.active .track-name {
+      color: var(--primary);
+    }
+
+    .track-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* 2022 개정 교육과정 선택과목 카테고리 및 토글 칩 */
+    .subject-category {
+      margin-bottom: 12px;
+    }
+
+    .category-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .subject-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .subject-chip:hover {
+      background: #f1f5f9;
+    }
+
+    .subject-chip.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    }
+
+    .subject-chip[data-group="info"].selected {
+      background: #0f766e;
+      border-color: #0f766e;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+    }
+
+    /* 텍스트 입력 및 샘플 키워드 버튼 */
+    .text-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      color: var(--text-main);
+      transition: border-color 0.2s;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .keyword-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .kw-tag {
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--text-sub);
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+    }
+
+    .kw-tag:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    /* 진단 실행 메인 버튼 */
+    .btn-analyze {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.24);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-analyze:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.32);
+    }
+
+    .btn-analyze:active {
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       5. 우측 진단 결과 대시보드 (게이지 분석 + 3개 탐구 주제 + 리포트 내보내기)
+       ===================================================================== */
+    .dashboard-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* 요약 배너 및 액션 바 */
+    .result-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 18px;
+    }
+
+    .result-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .result-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .result-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .meta-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .meta-pill.info-pill {
+      background: var(--secondary-light);
+      color: var(--secondary);
+    }
+
+    .export-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-export {
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-export:hover {
+      background: #f8fafc;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-export.primary-outline {
+      background: var(--bg-accent-soft);
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
+
+    /* 1) 전공 적합도 및 교과 연계도 분석 게이지 영역 */
+    .gauge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .gauge-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gauge-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .gauge-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .gauge-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .gauge-score {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .gauge-box:nth-child(2) .gauge-score {
+      color: var(--secondary);
+    }
+
+    .gauge-box:nth-child(3) .gauge-score {
+      color: var(--purple);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gauge-box:nth-child(2) .progress-fill {
+      background: var(--secondary);
+    }
+
+    .gauge-box:nth-child(3) .progress-fill {
+      background: var(--purple);
+    }
+
+    .gauge-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .advisor-comment {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      padding: 14px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.88rem;
+      color: #0c4a6e;
+    }
+
+    .advisor-comment strong {
+      font-weight: 700;
+    }
+
+    /* 2) 맞춤형 세특 탐구 주제 3가지 카드 */
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .topic-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .topic-card:hover {
+      border-color: #93c5fd;
+    }
+
+    .topic-head {
+      background: var(--bg-subtle);
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topic-num-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topic-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .topic-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .topic-subjects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sub-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .topic-body {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .topic-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .detail-box.full-span {
+      grid-column: 1 / -1;
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .detail-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .label-ds {
+      color: var(--secondary);
+    }
+
+    .label-sw {
+      color: var(--primary);
+    }
+
+    .label-setech {
+      color: var(--amber);
+    }
+
+    .detail-text {
+      font-size: 0.87rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    .detail-box.full-span .detail-text {
+      color: #451a03;
+      font-weight: 500;
+    }
+
+    .btn-copy-single {
+      margin-top: 10px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid #f59e0b;
+      background: #ffffff;
+      color: #b45309;
+      cursor: pointer;
+    }
+
+    .btn-copy-single:hover {
+      background: #fef3c7;
+    }
+
+    /* =====================================================================
+       6. 토스트 알림 메시지 & 푸터
+       ===================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px 16px 40px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 브랜드 헤더 -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-badge">
+          <span class="brand-dot"></span>
+          <span>SCM | 컴퓨터공학박사 KIM · 2022 개정 교육과정 세특·SW·데이터 진단</span>
+        </div>
+        <h1 class="header-title">고교학점제 선택과목 · 진로 연계 세특 탐구 주제 진단기</h1>
+        <p class="header-desc">희망 계열과 2022 개정 선택과목(정보·데이터 과학·소프트웨어와 생활·수학 등)을 조합해 맞춤형 세특 탐구와 웹앱 주제를 설계합니다.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-preset" onclick="applyPreset('engineering')">시연 예시 ① 이공계(AI·에너지)</button>
+        <button type="button" class="btn-preset" onclick="applyPreset('medical')">시연 예시 ② 의생명·보건</button>
+        <button type="button" class="btn-preset" onclick="applyPreset('business')">시연 예시 ③ 상경·금융</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 (좌측 조건 입력 / 우측 실시간 진단 대시보드) -->
+  <main class="main-container">
+
+    <!-- 좌측 패널: 학생 프로파일 및 선택과목 입력 -->
+    <section class="card" aria-label="진단 조건 입력">
+      <h2 class="section-title"><span class="step-badge">1</span> 학생 진로 및 선택과목 설정</h2>
+      <p class="section-sub">학생의 희망 계열과 이수(예정) 과목을 선택한 뒤 진단 버튼을 누르세요.</p>
+
+      <!-- 희망 진로 계열 선택 -->
+      <div class="form-group">
+        <label class="form-label">희망 진로 계열 <span>(1개 선택)</span></label>
+        <div class="track-grid" id="trackGrid">
+          <button type="button" class="track-btn active" data-track="engineering">
+            <span class="track-name">이공계열</span>
+            <span class="track-desc">공학 · AI · 자연과학 · 환경</span>
+          </button>
+          <button type="button" class="track-btn" data-track="medical">
+            <span class="track-name">의생명·보건</span>
+            <span class="track-desc">의학 · 약학 · 간호 · 생명과학</span>
+          </button>
+          <button type="button" class="track-btn" data-track="business">
+            <span class="track-name">상경·경영</span>
+            <span class="track-desc">경제 · 경영 · 금융 · 마케팅</span>
+          </button>
+          <button type="button" class="track-btn" data-track="humanities">
+            <span class="track-name">인문·사회</span>
+            <span class="track-desc">행정 · 도시 · 심리 · 미디어</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2022 개정 교육과정 선택과목 -->
+      <div class="form-group">
+        <label class="form-label">2022 개정 교육과정 선택과목 <span>(복수 선택)</span></label>
+
+        <div class="subject-category">
+          <span class="category-tag">정보 교과군 (일반·진로·융합 선택)</span>
+          <div class="chip-wrap" id="infoSubjects">
+            <button type="button" class="subject-chip selected" data-group="info" data-subject="정보">정보</button>
+            <button type="button" class="subject-chip selected" data-group="info" data-subject="데이터 과학">데이터 과학</button>
+            <button type="button" class="subject-chip selected" data-group="info" data-subject="소프트웨어와 생활">소프트웨어와 생활</button>
+            <button type="button" class="subject-chip" data-group="info" data-subject="인공지능 기초">인공지능 기초</button>
+            <button type="button" class="subject-chip" data-group="info" data-subject="정보과학">정보과학</button>
+          </div>
+        </div>
+
+        <div class="subject-category">
+          <span class="category-tag">수학 · 탐구 연계 과목</span>
+          <div class="chip-wrap" id="mathSubjects">
+            <button type="button" class="subject-chip selected" data-group="math" data-subject="확률과 통계">확률과 통계</button>
+            <button type="button" class="subject-chip" data-group="math" data-subject="미적분">미적분</button>
+            <button type="button" class="subject-chip selected" data-group="math" data-subject="인공지능 수학">인공지능 수학</button>
+            <button type="button" class="subject-chip" data-group="math" data-subject="기하">기하</button>
+            <button type="button" class="subject-chip" data-group="math" data-subject="경제 수학">경제 수학</button>
+            <button type="button" class="subject-chip" data-group="math" data-subject="물리학/화학/생명과학">과학탐구</button>
+            <button type="button" class="subject-chip" data-group="math" data-subject="사회·문화/경제">사회탐구</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 관심 키워드 및 세부 진로 입력 -->
+      <div class="form-group">
+        <label class="form-label" for="keywordInput">관심 키워드 / 희망 전공 <span>(선택 입력)</span></label>
+        <input
+          type="text"
+          id="keywordInput"
+          class="text-input"
+          placeholder="예: 전력망 효율, 수면 패턴, 금리 변동, 통학 버스..."
+          value="신재생에너지, 전력 효율"
+        />
+        <div class="keyword-suggestions" id="keywordSuggestions"></div>
+      </div>
+
+      <button type="button" class="btn-analyze" onclick="runDiagnosis()">
+        맞춤형 세특 · 데이터 과학 · SW 탐구 진단하기
+      </button>
+    </section>
+
+    <!-- 우측 패널: 진단 분석 게이지 + 추천 세특 주제 3가지 -->
+    <section class="dashboard-stack" aria-label="진단 결과 대시보드">
+
+      <!-- 1) 전공 적합도 및 교과 연계도 분석 카드 -->
+      <div class="card">
+        <div class="result-topbar">
+          <div class="result-meta">
+            <h2 class="result-title" id="resultHeading">이공계열 맞춤형 세특·SW 융합 진단 리포트</h2>
+            <div class="result-pills" id="selectedPills"></div>
+          </div>
+          <div class="export-group">
+            <button type="button" class="btn-export primary-outline" onclick="copyFullReport()">전체 결과 복사</button>
+            <button type="button" class="btn-export" onclick="downloadTextReport()">TXT 리포트 저장</button>
+            <button type="button" class="btn-export" onclick="downloadHtmlReport()">HTML 리포트 저장</button>
+          </div>
+        </div>
+
+        <!-- 3대 분석 게이지 -->
+        <div class="gauge-grid">
+          <div class="gauge-box">
+            <div class="gauge-header">
+              <span class="gauge-label">전공 적합도 · 과목 정합성</span>
+              <span class="gauge-score" id="scoreMajor">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="barMajor"></div>
+            </div>
+            <p class="gauge-note" id="noteMajor">선택한 계열의 핵심 권장 과목과 수리·정보 역량 반영도</p>
+          </div>
+
+          <div class="gauge-box">
+            <div class="gauge-header">
+              <span class="gauge-label">데이터 과학 · 수리 연계도</span>
+              <span class="gauge-score" id="scoreData">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="barData"></div>
+            </div>
+            <p class="gauge-note" id="noteData">통계·확률·데이터 전처리 및 시각화 탐구 확장 가능성</p>
+          </div>
+
+          <div class="gauge-box">
+            <div class="gauge-header">
+              <span class="gauge-label">SW 구현 · 세특 차별화 지수</span>
+              <span class="gauge-score" id="scoreSw">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="barSw"></div>
+            </div>
+            <p class="gauge-note" id="noteSw">실제 작동하는 웹앱 산출물 제작 및 학생부 세특 변별력</p>
+          </div>
+        </div>
+
+        <!-- 박사님 종합 코칭 코멘트 -->
+        <div class="advisor-comment" id="advisorComment"></div>
+      </div>
+
+      <!-- 2) 추천 세특 탐구 주제 3가지 -->
+      <div>
+        <h3 class="section-title" style="margin-bottom: 12px;">
+          <span class="step-badge">2</span> 추천 맞춤형 세특 탐구 프로젝트 TOP 3
+        </h3>
+        <div class="topic-list" id="topicList"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>SCM | 컴퓨터공학박사 KIM</strong> · 2022 개정 교육과정 고교학점제 [정보 · 데이터 과학 · 소프트웨어와 생활] 특강 시연용 진단 시스템
+  </footer>
+
+  <!-- 복사/저장 알림 토스트 -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       1. 계열별 추천 키워드 및 고교학점제 탐구 주제 데이터베이스
+       ===================================================================== */
+    const TRACK_DATA = {
+      engineering: {
+        name: "이공계열",
+        recommendedSubjects: ["정보", "데이터 과학", "소프트웨어와 생활", "미적분", "확률과 통계", "인공지능 수학", "물리학/화학/생명과학"],
+        keywords: ["신재생에너지, 전력 효율", "미세먼지 예측 지도", "실험 오차 회귀 분석", "자율주행 경로 탐색", "기후 데이터 시각화"],
+        advisorTip: "이공계열은 단순 코딩 구현을 넘어 <strong>수리적 모델링(회귀·최적화·미분)과 실제 공공/실험 데이터의 오차 검증</strong>을 결합할 때 세특 평가에서 최상위 변별력을 확보할 수 있습니다.",
+        topics: [
+          {
+            title: "지역 시간대별 전력 부하 및 태양광 발전 효율 시뮬레이터",
+            matchTags: ["데이터 과학", "소프트웨어와 생활", "미적분", "인공지능 수학"],
+            keywords: ["전력", "에너지", "태양광", "효율", "기후"],
+            dataScience: "기상청 일사량·기온 공공데이터와 시간대별 전력 수요 데이터의 결측치를 정제하고, 기상 변수와 발전 효율 간의 상관관계 및 다중회귀 추세선을 도출합니다.",
+            softwareLife: "패널 설치 각도, 면적, 계절 및 구름량 슬라이더를 조작하면 시간대별 예상 발전량 곡선과 탄소 저감량을 실시간 차트로 계산하는 웹앱을 구현합니다.",
+            setechDraft: "[데이터 과학 / 소프트웨어와 생활] 지역 전력 수급 불균형 문제에 관심을 갖고 기상청 일사량 및 전력 부하 공공데이터의 이상치를 정제한 뒤 상관분석을 수행함. 나아가 패널 각도와 기상 조건에 따른 발전 효율을 예측하는 인터랙티브 시뮬레이터 웹앱을 직접 구현하고, 기상 급변 구간에서의 모델 오차 원인과 보완 알고리즘을 논리적으로 제시함."
+          },
+          {
+            title: "통학로 미세먼지 및 도시 열섬 현상 예측 경로 추천 앱",
+            matchTags: ["데이터 과학", "소프트웨어와 생활", "정보", "확률과 통계"],
+            keywords: ["미세먼지", "열섬", "환경", "지도", "기온"],
+            dataScience: "측정 지점별 기온·습도·미세먼지(PM2.5) 시계열 데이터를 비교 분석하고, 녹지 비율과 교통량에 따른 국지적 대기질 편차를 통계적으로 검증합니다.",
+            softwareLife: "출발지·도착지와 시간대·풍향 변수를 입력하면 구간별 쾌적도 지수를 산출해 대기질 노출을 최소화하는 최적 보행 경로를 시각화하는 웹앱을 제작합니다.",
+            setechDraft: "[데이터 과학 / 정보] 교내 및 통학로 주변의 국지적 환경 편차를 탐구하기 위해 시간대별 기온·미세먼지 데이터를 수집·전처리하여 열섬 현상과의 상관성을 분석함. 이를 바탕으로 사용자 조건에 따라 쾌적도 지수를 계산하고 안전한 보행 경로를 탐색하는 알고리즘을 설계·구현하며 데이터 기반 의사결정의 실효성을 검증함."
+          },
+          {
+            title: "과학 실험 오차 분석 및 최소제곱법 자동 회귀선 피팅 도구",
+            matchTags: ["소프트웨어와 생활", "인공지능 수학", "미적분", "물리학/화학/생명과학"],
+            keywords: ["실험", "오차", "회귀", "물리", "화학"],
+            dataScience: "물리·화학 실험 측정값의 평균·표준편차·상대오차율을 산출하고, IQR(사분위 범위) 기준으로 이상치(Outlier)를 자동 탐지하는 전처리 기준을 수립합니다.",
+            softwareLife: "학생이 실험 데이터 쌍(x, y)을 입력하면 선형·다항 회귀선과 결정계수(R²)를 즉시 시각화하고 오차 원인을 진단해 주는 브라우저형 실험 보조 도구를 개발합니다.",
+            setechDraft: "[소프트웨어와 생활 / 인공지능 수학] 과학 실험 과정에서 반복되는 수작업 그래프 작성과 이상치 판별의 한계를 해결하고자 최소제곱법 기반 회귀선 피팅 웹앱을 개발함. 입력 데이터의 결측·오류 검증 예외 처리를 적용하고 결정계수(R²)를 시각화하여 실험 결과 해석의 정확도와 재현성을 크게 높임."
+          }
+        ]
+      },
+
+      medical: {
+        name: "의생명·보건",
+        recommendedSubjects: ["정보", "데이터 과학", "소프트웨어와 생활", "확률과 통계", "물리학/화학/생명과학", "인공지능 기초"],
+        keywords: ["수면 패턴과 카페인", "응급의료 골든타임", "전염병 SIR 확산 모델", "약물 반감기 계산기", "청소년 건강 데이터"],
+        advisorTip: "의생명·보건 계열은 <strong>생체·보건 데이터의 윤리적 활용(비식별화·편향 방지)과 수리적 확산·반감기 모델의 시각화</strong>를 함께 제시하면 의학·약학·생명과학 진로 역량이 돋보입니다.",
+        topics: [
+          {
+            title: "수면 시간·카페인 섭취량과 집중력·생체 리듬 분석기",
+            matchTags: ["데이터 과학", "소프트웨어와 생활", "확률과 통계", "물리학/화학/생명과학"],
+            keywords: ["수면", "카페인", "집중력", "건강", "생체"],
+            dataScience: "수면 시간, 카페인 섭취 시각·용량, 자각 피로도 설문 데이터의 결측치를 처리하고 집단 간 수면 질 차이를 기술통계 및 상관계수로 분석합니다.",
+            softwareLife: "카페인 섭취량과 시각을 입력하면 체내 반감기 지수감소 곡선을 계산해 수면 방해 위험 구간과 최적 취침 권장 시각을 안내하는 헬스케어 웹앱을 구현합니다.",
+            setechDraft: "[데이터 과학 / 소프트웨어와 생활] 청소년의 학업 스트레스와 카페인 섭취가 수면 질에 미치는 영향을 탐구하기 위해 생활 습관 데이터를 정제하고 상관관계를 분석함. 약물 반감기 수식을 적용한 체내 잔류 카페인 시뮬레이터 웹앱을 구현하여 개인 맞춤형 수면 관리 가이드를 제안하고 데이터의 개인정보 보호 기준을 고찰함."
+          },
+          {
+            title: "지역별 응급의료기관 접근성 및 골든타임 취약지 진단 앱",
+            matchTags: ["데이터 과학", "소프트웨어와 생활", "정보", "확률과 통계"],
+            keywords: ["응급", "골든타임", "병원", "의료", "접근성"],
+            dataScience: "행정동별 인구 밀도, 고령 인구 비율과 응급의료기관 위치·병상 수 공공데이터를 결합해 지역 간 의료 접근성 불균형 지표를 산출합니다.",
+            softwareLife: "출발 위치와 시간대별 교통 지연 가중치를 조절하면 골든타임 내 도달 가능한 응급실 순위와 병상 여유도를 시각화하는 탐색 시뮬레이터를 제작합니다.",
+            setechDraft: "[데이터 과학 / 정보] 지역 간 응급의료 접근성 격차 문제를 데이터로 규명하기 위해 행정동별 인구 구조와 응급실 병상 공공데이터를 전처리하여 취약 지수를 도출함. 시간대별 이동 지연을 반영해 수용 가능 기관을 탐색하는 시뮬레이터를 구현하며 공공데이터 기반 보건 정책 개선 방향을 제시함."
+          },
+          {
+            title: "전염병 확산(SIR 모델) 변수 시뮬레이터 및 방역 정책 비교",
+            matchTags: ["소프트웨어와 생활", "미적분", "확률과 통계", "물리학/화학/생명과학"],
+            keywords: ["전염병", "SIR", "백신", "확산", "방역"],
+            dataScience: "과거 감염병 일별 확진자 추세 데이터에서 기초감염재생산지수(R₀)와 회복률 변화에 따른 유행 정점 시기와 규모를 비교 분석합니다.",
+            softwareLife: "감염률, 격리율, 백신 접종률 슬라이더를 조작하면 감수성군(S)·감염군(I)·회복군(R) 곡선 변화를 실시간으로 시뮬레이션하는 교육용 웹앱을 구현합니다.",
+            setechDraft: "[소프트웨어와 생활 / 미적분] 감염병 유행 초기의 방역 정책 효과를 정량적으로 비교하기 위해 미분방정식 기반 SIR 구획 모델을 적용한 웹 시뮬레이터를 개발함. 접종률과 격리 강도 변화에 따른 감염 정점 완화 효과를 시각적으로 검증하고, 단순 수리 모델이 갖는 현실 행동 변수 반영의 한계를 분석함."
+          }
+        ]
+      },
+
+      business: {
+        name: "상경·경영",
+        recommendedSubjects: ["정보", "데이터 과학", "소프트웨어와 생활", "확률과 통계", "경제 수학", "사회·문화/경제"],
+        keywords: ["상권 손익분기점 분석", "금리·배당 자산배분", "소비자 리뷰 감성분석", "물가 변동 시뮬레이터", "ESG 경영 데이터"],
+        advisorTip: "상경·경영 계열은 <strong>표본 편향(예: 체험단 리뷰 왜곡)을 걸러내는 데이터 정제 기준</strong>과 <strong>변수 민감도에 따른 의사결정 시뮬레이션</strong>을 결합하면 경제·경영·금융 전공 적합성이 극대화됩니다.",
+        topics: [
+          {
+            title: "상권 유동인구·임대료 기반 1인 창업 손익분기점(BEP) 시뮬레이터",
+            matchTags: ["데이터 과학", "소프트웨어와 생활", "경제 수학", "확률과 통계"],
+            keywords: ["상권", "임대료", "창업", "손익분기점", "매출"],
+            dataScience: "업종별 평균 객단가, 고정비(임대료·관리비), 유동인구 공공데이터를 분석해 매출 변동에 따른 영업이익 민감도와 리스크 구간을 도출합니다.",
+            softwareLife: "보증금, 월세, 객단가, 예상 고객 수 슬라이더를 조정하면 월 순수익 추이와 손익분기점(BEP) 도달 시점을 즉시 계산하는 경영 의사결정 대시보드를 구현합니다.",
+            setechDraft: "[데이터 과학 / 경제 수학] 소규모 창업의 높은 폐업률 원인을 정량적으로 분석하고자 상권 유동인구 및 임대료 데이터를 전처리하여 고정비 부담도와 수익 민감도를 산출함. 주요 비용 변수 조정에 따라 손익분기점을 실시간 예측하는 웹 대시보드를 구현하여 데이터 기반 합리적 경영 의사결정 모델을 제시함."
+          },
+          {
+            title: "금리·물가 변동에 따른 자산 배분 및 장기 복리 시뮬레이터",
+            matchTags: ["소프트웨어와 생활", "경제 수학", "확률과 통계", "데이터 과학"],
+            keywords: ["금리", "물가", "자산", "복리", "금융"],
+            dataScience: "과거 10년 기준금리, 소비자물가지수, 대표 지수·배당수익률 데이터의 연평균 수익률과 변동성(표준편차)을 비교하여 실질 구매력 변화를 분석합니다.",
+            softwareLife: "초기 원금, 월 적립액, 성장자산·배당자산 비중 및 리밸런싱 주기를 설정하면 명목 수익과 물가 반영 실질 수익을 비교하는 금융 시뮬레이터를 제작합니다.",
+            setechDraft: "[소프트웨어와 생활 / 확률과 통계] 인플레이션과 금리 변동기에 자산 배분 전략이 장기 실질 수익에 미치는 영향을 탐구하기 위해 거시금융 지표를 수집·분석함. 자산 비중과 리밸런싱 조건을 입력받아 변동성과 복리 수익 곡선을 시각화하는 웹앱을 개발하며 금융 리터러시 향상 방안을 탐구함."
+          },
+          {
+            title: "소비자 리뷰 텍스트 빈도 분석 및 평점 왜곡 진단 웹앱",
+            matchTags: ["데이터 과학", "소프트웨어와 생활", "인공지능 기초", "사회·문화/경제"],
+            keywords: ["리뷰", "소비자", "마케팅", "평점", "키워드"],
+            dataScience: "온라인 상품 리뷰 데이터에서 긍정·부정 핵심 키워드 빈도를 추출하고, 극단적 평점 집중 및 홍보성 리뷰 편향이 평균 별점에 미치는 왜곡을 검증합니다.",
+            softwareLife: "제품 리뷰 텍스트 또는 항목별 점수를 입력하면 광고성 편향을 보정한 실제 만족도 지수와 핵심 불만 요인을 시각화하는 소비자 의사결정 보조 앱을 구현합니다.",
+            setechDraft: "[데이터 과학 / 인공지능 기초] 온라인 커머스의 별점 인플레이션과 체험단 리뷰 편향 문제를 해결하고자 리뷰 텍스트 키워드 빈도와 평점 분포의 비대칭성을 분석함. 편향 가중치를 보정해 실질 만족도를 산출하는 웹 도구를 구현하며 마케팅 데이터의 비판적 수용 태도와 윤리 기준을 제시함."
+          }
+        ]
+      },
+
+      humanities: {
+        name: "인문·사회",
+        recommendedSubjects: ["정보", "데이터 과학", "소프트웨어와 생활", "확률과 통계", "사회·문화/경제", "인공지능 기초"],
+        keywords: ["고교학점제 과목 진단", "등교 버스 배차 불균형", "청소년 스마트폰 몰입도", "공공도서관 접근성", "미디어 확증편향"],
+        advisorTip: "인문·사회 계열은 <strong>사회 현상 속 불균형(교통·교육·미디어 격차)을 공공데이터와 설문으로 입증</strong>하고, 이를 완화하는 <strong>시민 체감형 웹 도구</strong>로 연결할 때 탁월한 평가를 받습니다.",
+        topics: [
+          {
+            title: "고교학점제 과목 선택 조합별 진로 적합도 및 이수 단위 진단기",
+            matchTags: ["소프트웨어와 생활", "데이터 과학", "사회·문화/경제", "정보"],
+            keywords: ["고교학점제", "선택과목", "진로", "시간표", "교육"],
+            dataScience: "대학 계열별 권장 선택과목 데이터와 학생들의 과목 선택 설문 결과를 매칭해 계열별 핵심 과목 이수율과 선택 편중 현상을 분석합니다.",
+            softwareLife: "희망 계열과 선택과목을 체크하면 필수 이수 단위 충족 여부, 교과 연계도, 추천 탐구 주제를 즉시 안내하는 학생 맞춤형 학업 플래너 웹앱을 구현합니다.",
+            setechDraft: "[소프트웨어와 생활 / 데이터 과학] 고교학점제 시행에 따른 학생들의 과목 선택 어려움을 해결하기 위해 대학 계열별 권장 과목 데이터를 구조화하고 선택 패턴을 분석함. 과목 조합에 따른 진로 정합도와 탐구 주제를 자동 진단하는 웹앱을 개발하여 자기주도적 학업 설계 지원 도구의 활용 가능성을 입증함."
+          },
+          {
+            title: "대중교통 배차 간격과 학생 통학 시간 불균형 분석 앱",
+            matchTags: ["데이터 과학", "소프트웨어와 생활", "확률과 통계", "사회·문화/경제"],
+            keywords: ["버스", "통학", "배차", "교통", "도시"],
+            dataScience: "등교 집중 시간대(07:30~08:30) 주요 버스 노선의 배차 간격과 정류장별 승하차 인원 공공데이터를 비교해 혼잡도 및 지연 편차를 통계적으로 분석합니다.",
+            softwareLife: "출발 정류장과 목표 등교 시각을 선택하면 시간대별 지연 확률을 반영한 여유 출발 시각과 대체 환승 경로를 계산해 주는 통학 알리미 웹앱을 제작합니다.",
+            setechDraft: "[데이터 과학 / 사회·문화] 등교 시간대 대중교통 혼잡으로 인한 학생들의 통학 시간 불균형 문제를 탐구하기 위해 노선별 배차 및 승하차 공공데이터를 정제·분석함. 시간대별 지연 가중치를 적용해 최적 출발 시각을 안내하는 웹앱을 구현하고 지역 교통 인프라 개선을 위한 데이터 근거를 도출함."
+          },
+          {
+            title: "청소년 디지털 미디어 사용 패턴과 학습 몰입도 자가진단 도구",
+            matchTags: ["데이터 과학", "소프트웨어와 생활", "확률과 통계", "인공지능 기초"],
+            keywords: ["스마트폰", "미디어", "몰입도", "문해력", "심리"],
+            dataScience: "청소년의 시간대별 스마트폰 이용 시간, 숏폼 콘텐츠 비중, 수면·학습 몰입도 설문 데이터를 교차 분석하여 미디어 사용 유형별 군집 특성을 도출합니다.",
+            softwareLife: "자신의 하루 미디어 사용 시간과 콘텐츠 유형을 입력하면 몰입 방해 지수를 진단하고 맞춤형 디지털 디톡스 타이머를 제공하는 자기관리 웹앱을 구현합니다.",
+            setechDraft: "[데이터 과학 / 소프트웨어와 생활] 숏폼 미디어 사용 증가가 청소년의 학습 몰입도에 미치는 영향을 탐구하기 위해 설문 데이터의 이상치를 정제하고 교차 상관분석을 수행함. 개인별 사용 패턴을 입력받아 몰입 방해 지수를 시각화하고 집중 루틴을 지원하는 웹 도구를 개발하며 건강한 디지털 시민성을 고찰함."
+          }
+        ]
+      }
+    };
+
+    /* =====================================================================
+       2. 전역 상태 관리 및 UI 이벤트 바인딩
+       ===================================================================== */
+    let currentTrack = "engineering";
+    let lastReportData = null;
+
+    // 희망 진로 계열 버튼 이벤트 연결
+    document.querySelectorAll(".track-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".track-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTrack = btn.dataset.track;
+        renderKeywordSuggestions();
+        runDiagnosis();
+      });
+    });
+
+    // 선택과목 칩 토글 이벤트 연결
+    document.querySelectorAll(".subject-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chip.classList.toggle("selected");
+        runDiagnosis();
+      });
+    });
+
+    // 계열별 추천 키워드 칩 렌더링
+    function renderKeywordSuggestions() {
+      const container = document.getElementById("keywordSuggestions");
+      const list = TRACK_DATA[currentTrack].keywords;
+      container.innerHTML = list
+        .map(
+          (kw) =>
+            `<button type="button" class="kw-tag" onclick="selectKeyword('${kw}')">+ ${kw}</button>`
+        )
+        .join("");
+    }
+
+    function selectKeyword(kw) {
+      document.getElementById("keywordInput").value = kw;
+      runDiagnosis();
+    }
+
+    // 상단 시연용 프리셋 적용 함수
+    function applyPreset(presetKey) {
+      document.querySelectorAll(".track-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.track === presetKey);
+      });
+      currentTrack = presetKey;
+
+      const presetConfigs = {
+        engineering: {
+          subjects: ["정보", "데이터 과학", "소프트웨어와 생활", "미적분", "인공지능 수학"],
+          keyword: "신재생에너지, 전력 효율"
+        },
+        medical: {
+          subjects: ["데이터 과학", "소프트웨어와 생활", "확률과 통계", "물리학/화학/생명과학"],
+          keyword: "수면 패턴과 카페인"
+        },
+        business: {
+          subjects: ["데이터 과학", "소프트웨어와 생활", "확률과 통계", "경제 수학"],
+          keyword: "상권 손익분기점 분석"
+        }
+      };
+
+      const cfg = presetConfigs[presetKey];
+      document.querySelectorAll(".subject-chip").forEach((chip) => {
+        chip.classList.toggle("selected", cfg.subjects.includes(chip.dataset.subject));
+      });
+      document.getElementById("keywordInput").value = cfg.keyword;
+
+      renderKeywordSuggestions();
+      runDiagnosis();
+      showToast(`시연 프리셋(${TRACK_DATA[presetKey].name})이 적용되었습니다.`);
+    }
+
+    /* =====================================================================
+       3. 핵심 진단 알고리즘 (적합도 산출 + 맞춤형 탐구 3선 정렬 및 렌더링)
+       ===================================================================== */
+    function runDiagnosis() {
+      const trackInfo = TRACK_DATA[currentTrack];
+      const selectedChips = Array.from(document.querySelectorAll(".subject-chip.selected"));
+      const selectedSubjects = selectedChips.map((c) => c.dataset.subject);
+      const infoCount = selectedChips.filter((c) => c.dataset.group === "info").length;
+      const mathCount = selectedChips.filter((c) => c.dataset.group === "math").length;
+      const rawKeyword = document.getElementById("keywordInput").value.trim();
+
+      // 1) 3대 분석 지표 점수 계산 (현실적이고 교육적 설득력이 높은 범위로 산출)
+      const matchedRecommended = selectedSubjects.filter((s) =>
+        trackInfo.recommendedSubjects.includes(s)
+      ).length;
+
+      const majorScore = Math.min(98, Math.max(62, 64 + matchedRecommended * 6 + (rawKeyword ? 4 : 0)));
+      const hasDataSci = selectedSubjects.includes("데이터 과학");
+      const hasStats = selectedSubjects.includes("확률과 통계") || selectedSubjects.includes("인공지능 수학");
+      const dataScore = Math.min(99, Math.max(60, 58 + (hasDataSci ? 18 : 6) + (hasStats ? 14 : 4) + mathCount * 3));
+
+      const hasSwLife = selectedSubjects.includes("소프트웨어와 생활");
+      const hasInfo = selectedSubjects.includes("정보") || selectedSubjects.includes("인공지능 기초") || selectedSubjects.includes("정보과학");
+      const swScore = Math.min(99, Math.max(64, 62 + (hasSwLife ? 18 : 6) + (hasInfo ? 12 : 4) + infoCount * 3));
+
+      // 헤더 및 선택 과목 배지 업데이트
+      document.getElementById("resultHeading").textContent = `${trackInfo.name} 맞춤형 세특 · SW · 데이터 과학 진단 결과`;
+
+      const pillsContainer = document.getElementById("selectedPills");
+      const subjectPills = selectedSubjects.length
+        ? selectedSubjects
+            .map((sub) => {
+              const isInfo = ["정보", "데이터 과학", "소프트웨어와 생활", "인공지능 기초", "정보과학"].includes(sub);
+              return `<span class="meta-pill ${isInfo ? "info-pill" : ""}">${sub}</span>`;
+            })
+            .join("")
+        : `<span class="meta-pill">선택과목 미지정 (기본 권장 조합 기준)</span>`;
+
+      const keywordBadge = rawKeyword
+        ? `<span class="meta-pill" style="background:#fef3c7;color:#b45309;">관심 키워드: ${escapeHtml(rawKeyword)}</span>`
+        : "";
+      pillsContainer.innerHTML = subjectPills + keywordBadge;
+
+      // 게이지 애니메이션 반영
+      updateGauge("Major", majorScore, `${trackInfo.name} 핵심 권장 과목 ${matchedRecommended}개 반영 완료`);
+      updateGauge("Data", dataScore, hasDataSci ? "[데이터 과학] 이수 연계로 정량 분석 신뢰도 우수" : "[데이터 과학] 원리 적용 시 탐구 설득력 대폭 상승");
+      updateGauge("Sw", swScore, hasSwLife ? "[소프트웨어와 생활] 융합 웹앱 구현으로 세특 차별화 최적화" : "단일 파일 웹앱(HTML/JS) 결과물 구현 권장");
+
+      // 박사님 코칭 코멘트 업데이트
+      document.getElementById("advisorComment").innerHTML =
+        `<strong>[SCM 컴퓨터공학박사 KIM 코칭 가이드]</strong> ${trackInfo.advisorTip}`;
+
+      // 2) 선택과목 및 키워드 가중치 기반 추천 주제 3가지 정렬
+      const scoredTopics = trackInfo.topics.map((topic, idx) => {
+        let score = 10 - idx; // 기본 순서 가중치
+        topic.matchTags.forEach((tag) => {
+          if (selectedSubjects.includes(tag)) score += 5;
+        });
+        if (rawKeyword) {
+          topic.keywords.forEach((kw) => {
+            if (rawKeyword.includes(kw)) score += 8;
+          });
+        }
+        return { ...topic, score };
+      });
+
+      scoredTopics.sort((a, b) => b.score - a.score);
+
+      // 주제 카드 렌더링
+      const topicListEl = document.getElementById("topicList");
+      topicListEl.innerHTML = scoredTopics
+        .map((topic, index) => {
+          const tagsHtml = topic.matchTags
+            .map((t) => `<span class="sub-tag"># ${t}</span>`)
+            .join("");
+
+          return `
+            <article class="topic-card">
+              <div class="topic-head">
+                <div class="topic-num-title">
+                  <span class="topic-badge">추천 주제 ${index + 1}</span>
+                  <h4 class="topic-title">${topic.title}</h4>
+                </div>
+                <div class="topic-subjects">${tagsHtml}</div>
+              </div>
+              <div class="topic-body">
+                <div class="detail-box">
+                  <div class="detail-label label-ds"> 데이터 과학 (수집·전처리·분석 핵심)</div>
+                  <p class="detail-text">${topic.dataScience}</p>
+                </div>
+                <div class="detail-box">
+                  <div class="detail-label label-sw"> 소프트웨어와 생활 (웹앱 구현 기능)</div>
+                  <p class="detail-text">${topic.softwareLife}</p>
+                </div>
+                <div class="detail-box full-span">
+                  <div class="detail-label label-setech"> 학생부 세특 기재 포인트 초안</div>
+                  <p class="detail-text" id="setechText-${index}">${topic.setechDraft}</p>
+                  <button type="button" class="btn-copy-single" onclick="copySingleSetech(${index})">
+                    이 세특 초안만 복사하기
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      // 내보내기용 데이터 저장
+      lastReportData = {
+        trackName: trackInfo.name,
+        selectedSubjects,
+        keyword: rawKeyword || "미입력",
+        scores: { majorScore, dataScore, swScore },
+        topics: scoredTopics,
+        generatedAt: new Date().toLocaleString("ko-KR")
+      };
+    }
+
+    function updateGauge(key, score, note) {
+      document.getElementById(`score${key}`).textContent = `${score}%`;
+      document.getElementById(`bar${key}`).style.width = `${score}%`;
+      document.getElementById(`note${key}`).textContent = note;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* =====================================================================
+       4. 클립보드 복사 및 TXT / HTML 리포트 다운로드 기능
+       ===================================================================== */
+    function copyToClipboard(text, successMsg) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast("복사 중 오류가 발생했습니다.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copySingleSetech(index) {
+      if (!lastReportData) return;
+      const topic = lastReportData.topics[index];
+      const text = `[추천 주제: ${topic.title}]\n${topic.setechDraft}`;
+      copyToClipboard(text, `추천 주제 ${index + 1}의 세특 초안이 복사되었습니다.`);
+    }
+
+    function buildPlainTextReport() {
+      if (!lastReportData) return "";
+      const d = lastReportData;
+      const lines = [
+        "====================================================================",
+        "SCM | 컴퓨터공학박사 KIM - 고교학점제 세특·데이터 과학·SW 탐구 진단 리포트",
+        "====================================================================",
+        `• 진단 일시: ${d.generatedAt}`,
+        `• 희망 진로 계열: ${d.trackName}`,
+        `• 선택 과목: ${d.selectedSubjects.join(", ") || "없음"}`,
+        `• 관심 키워드: ${d.keyword}`,
+        `• 진단 지표: 전공 적합도 ${d.scores.majorScore}% | 데이터 과학 연계도 ${d.scores.dataScore}% | SW 구현 차별화 ${d.scores.swScore}%`,
+        "--------------------------------------------------------------------",
+        ""
+      ];
+
+      d.topics.forEach((t, i) => {
+        lines.push(`[추천 탐구 주제 ${i + 1}] ${t.title}`);
+        lines.push(`- 연계 과목: ${t.matchTags.join(", ")}`);
+        lines.push(`- 데이터 과학 분석 핵심: ${t.dataScience}`);
+        lines.push(`- 소프트웨어와 생활 웹앱 구현: ${t.softwareLife}`);
+        lines.push(`- 세특 기재 포인트 초안: ${t.setechDraft}`);
+        lines.push("");
+      });
+
+      return lines.join("\n");
+    }
+
+    function copyFullReport() {
+      const text = buildPlainTextReport();
+      copyToClipboard(text, "전체 진단 리포트가 클립보드에 복사되었습니다.");
+    }
+
+    function downloadTextReport() {
+      const text = buildPlainTextReport();
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      triggerDownload(blob, `SCM_세특탐구진단_${lastReportData.trackName}.txt`);
+      showToast("TXT 진단 리포트 파일이 다운로드되었습니다.");
+    }
+
+    function downloadHtmlReport() {
+      if (!lastReportData) return;
+      const d = lastReportData;
+      const topicsHtml = d.topics
+        .map(
+          (t, i) => `
+          <div style="border:1px solid #cbd5e1;border-radius:12px;padding:18px;margin-bottom:16px;background:#ffffff;">
+            <h3 style="margin:0 0 8px;color:#0f172a;font-size:17px;">[추천 주제 ${i + 1}] ${t.title}</h3>
+            <p style="margin:0 0 10px;font-size:12px;color:#1d4ed8;font-weight:700;">연계 과목: ${t.matchTags.join(" · ")}</p>
+            <p style="margin:6px 0;font-size:14px;color:#334155;"><strong> 데이터 과학 분석 핵심:</strong> ${t.dataScience}</p>
+            <p style="margin:6px 0;font-size:14px;color:#334155;"><strong> 소프트웨어와 생활 구현 기능:</strong> ${t.softwareLife}</p>
+            <div style="margin-top:10px;padding:12px;background:#fffbeb;border-left:4px solid #f59e0b;font-size:13.5px;color:#451a03;">
+              <strong> 학생부 세특 기재 포인트 초안:</strong><br/>${t.setechDraft}
+            </div>
+          </div>`
+        )
+        .join("");
+
+      const htmlDoc = `<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>SCM 세특 탐구 진단 리포트 - ${d.trackName}</title>
+</head>
+<body style="font-family:'Malgun Gothic',sans-serif;background:#f8fafc;color:#0f172a;padding:32px;line-height:1.6;">
+  <div style="max-width:860px;margin:0 auto;">
+    <div style="background:#0f172a;color:#fff;padding:22px 26px;border-radius:14px;margin-bottom:20px;">
+      <div style="font-size:12px;color:#38bdf8;font-weight:700;margin-bottom:4px;">SCM | 컴퓨터공학박사 KIM</div>
+      <h1 style="margin:0;font-size:22px;">고교학점제 세특 · 데이터 과학 · SW 탐구 진단 리포트</h1>
+      <p style="margin:6px 0 0;font-size:13px;color:#cbd5e1;">진단 일시: ${d.generatedAt} | 희망 계열: ${d.trackName} | 관심 키워드: ${escapeHtml(d.keyword)}</p>
+    </div>
+    <div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:16px 20px;margin-bottom:20px;">
+      <p style="margin:0 0 6px;font-size:14px;"><strong>선택 과목:</strong> ${d.selectedSubjects.join(", ") || "기본 권장 조합"}</p>
+      <p style="margin:0;font-size:14px;"><strong>진단 지표:</strong> 전공 적합도 <strong>${d.scores.majorScore}%</strong> · 데이터 과학 연계도 <strong>${d.scores.dataScore}%</strong> · SW 구현 차별화 <strong>${d.scores.swScore}%</strong></p>
+    </div>
+    ${topicsHtml}
+    <p style="text-align:center;font-size:12px;color:#64748b;margin-top:24px;">SCM | 컴퓨터공학박사 KIM · 2022 개정 교육과정 정보·데이터 과학·소프트웨어와 생활 특강 자료</p>
+  </div>
+</body>
+</html>`;
+
+      const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+      triggerDownload(blob, `SCM_세특탐구진단_${d.trackName}.html`);
+      showToast("HTML 진단 리포트 파일이 다운로드되었습니다.");
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    // 페이지 로드 시 초기 렌더링 실행
+    window.addEventListener("DOMContentLoaded", () => {
+      renderKeywordSuggestions();
+      runDiagnosis();
+    });
+  </script>
+</body>
+</html>
